@@ -1,0 +1,60 @@
+# Builds the Vite app and deploys the dist/ folder to GitHub Pages
+# using the official GitHub Pages Actions.
+#
+# Requirements on GitHub:
+#   Settings > Pages > Source: "GitHub Actions"
+#   (Build & deployment source must NOT be set to a branch/folder)
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Grant the GITHUB_TOKEN the permissions needed for Pages deployment.
+permissions:
+  contents: read # to checkout the repository
+  pages: write # to deploy to GitHub Pages
+  id-token: write # to verify the deployment origin (required by deploy-pages)
+
+# Only one Pages deployment at a time; cancel in-progress runs on new pushes.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
