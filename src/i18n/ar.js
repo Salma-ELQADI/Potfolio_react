@@ -101,6 +101,13 @@ export default {
     titleB: 'ليم',
     items: [
       {
+        date: 'ماي 2026 — إلى الآن',
+        title: 'تدريب مكثّف في تطوير الويب Full-Stack — MERN',
+        org: 'Wings By Digital، مؤسسة جدارة — الدار البيضاء',
+        desc: '',
+        tags: [],
+      },
+      {
         date: '2025 — 2026',
         title: 'تدريب مكثّف في تطوير الويب Full-Stack والويب المحمول',
         org: 'Simplon Maghreb، الدار البيضاء',

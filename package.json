@@ -19,5 +19,18 @@
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
     "vite": "^8.3.0"
-  }
+  },
+  "description": "Modern, bilingual (FR / EN / AR with RTL support), light/dark themed portfolio built with **React 19 + Vite**.",
+  "main": "vite.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Salma-ELQADI/Potfolio_react.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Salma-ELQADI/Potfolio_react/issues"
+  },
+  "homepage": "https://github.com/Salma-ELQADI/Potfolio_react#readme"
 }

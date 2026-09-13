@@ -101,6 +101,13 @@ export default {
     titleB: 'tion',
     items: [
       {
+        date: 'Mai 2026 — Présent',
+        title: 'Bootcamp Développement Web Full-Stack — MERN',
+        org: 'Wings By Digital, Fondation Jadara — Casablanca',
+        desc: '',
+        tags: [],
+      },
+      {
         date: '2025 — 2026',
         title: 'Bootcamp Développement Web Full-Stack et Web Mobile',
         org: 'Simplon Maghreb, Casablanca',
