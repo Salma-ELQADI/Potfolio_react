@@ -2,10 +2,10 @@ import useReveal from '../hooks/useReveal'
 
 // Carte de projet avec effet d'inclinaison 3D (le design est dans le CSS).
 export default function ProjectCard({ project, transitionDelay }) {
-  const reveal = useReveal({ transitionDelay })
+  const { ref, className, style } = useReveal({ transitionDelay })
 
   const handleMouseMove = (event) => {
-    const card = reveal.ref.current
+    const card = ref.current
     if (!card) return
 
     const rect = card.getBoundingClientRect()
@@ -20,14 +20,14 @@ export default function ProjectCard({ project, transitionDelay }) {
   }
 
   const handleMouseLeave = () => {
-    if (reveal.ref.current) reveal.ref.current.style.transform = ''
+    if (ref.current) ref.current.style.transform = ''
   }
 
   return (
     <div
-      ref={reveal.ref}
-      className={`project-card${project.featured ? ' featured' : ''} ${reveal.className}`}
-      style={reveal.style}
+      ref={ref}
+      className={`project-card${project.featured ? ' featured' : ''} ${className}`}
+      style={style}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >

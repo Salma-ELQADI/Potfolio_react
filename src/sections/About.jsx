@@ -1,4 +1,5 @@
-import { aboutCards } from '../data/portfolio'
+import { useLanguage } from '../i18n/useLanguage'
+import Rich from '../i18n/Rich'
 import useReveal from '../hooks/useReveal'
 import SectionHeader from '../components/SectionHeader'
 import Button from '../components/Button'
@@ -6,11 +7,11 @@ import Icon from '../components/Icon'
 
 // Carte "À propos" avec apparition au scroll.
 function AboutCard({ card, index }) {
-  const reveal = useReveal({ delay: card.delay, transitionDelay: index * 80 })
+  const { ref, className, style } = useReveal({ transitionDelay: index * 80 })
 
   return (
-    <div ref={reveal.ref} className={`about-card ${reveal.className}`} style={reveal.style}>
-      <div className="card-icon">
+    <div ref={ref} className={`about-card ${className}`} style={style}>
+      <div className="card-icon" aria-hidden="true">
         <Icon name={card.icon} />
       </div>
       <h3>{card.title}</h3>
@@ -20,41 +21,37 @@ function AboutCard({ card, index }) {
 }
 
 export default function About() {
-  const textReveal = useReveal()
-  const cardsReveal = useReveal()
+  const { t } = useLanguage()
+  const { ref: textRef, className: textClassName } = useReveal()
+  const { ref: cardsRef, className: cardsClassName } = useReveal()
 
   return (
-    <section id="about" className="section about-section">
+    <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="container">
-        <SectionHeader tag="Qui suis-je ?">
-          À propos <span className="accent">de moi</span>
+        <SectionHeader tag={t.about.tag}>
+          <span id="about-title">
+            {t.about.titleA} <span className="accent">{t.about.titleB}</span>
+          </span>
         </SectionHeader>
 
         <div className="about-layout">
-          <div ref={textReveal.ref} className={`about-text ${textReveal.className}`}>
-            <p>
-              Développeuse Web Full-Stack Junior spécialisée en{' '}
-              <span className="highlight">Laravel</span>,{' '}
-              <span className="highlight">React</span> et{' '}
-              <span className="highlight">PHP</span>. Je suis motivée par la création de
-              solutions web modernes, propres et efficaces.
-            </p>
-            <p>
-              Toujours en apprentissage, j'aime relever des défis techniques et contribuer à
-              des projets qui ont un impact réel. Je combine rigueur technique et sens du
-              design pour livrer des produits de qualité.
-            </p>
+          <div ref={textRef} className={`about-text ${textClassName}`}>
+            {t.about.paragraphs.map((paragraph, index) => (
+              <p key={index}>
+                <Rich content={paragraph} />
+              </p>
+            ))}
             <Button
               href="#contact"
-              style={{ display: 'inline-flex', marginTop: '20px' }}
-              icon={<Icon name="arrow-right" size={16} strokeWidth={2} />}
+              style={{ display: 'inline-flex', marginTop: '24px' }}
+              icon={<Icon name="arrow-right" size={16} strokeWidth={2} className="icon-flip-rtl" />}
             >
-              Travaillons ensemble
+              {t.about.cta}
             </Button>
           </div>
 
-          <div ref={cardsReveal.ref} className={`about-cards ${cardsReveal.className}`}>
-            {aboutCards.map((card, index) => (
+          <div ref={cardsRef} className={`about-cards ${cardsClassName}`}>
+            {t.about.cards.map((card, index) => (
               <AboutCard key={card.title} card={card} index={index} />
             ))}
           </div>

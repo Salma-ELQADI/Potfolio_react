@@ -1,19 +1,41 @@
-import { navLinks } from '../data/portfolio'
+import { useLanguage } from '../i18n/useLanguage'
+import { NAV_IDS } from '../constants'
+import LanguageSwitcher from './LanguageSwitcher'
+import ThemeToggle from './ThemeToggle'
 
-// Menu de navigation mobile (panneau latéral).
-// `open` contrôle son ouverture, `onClose` le referme au clic sur un lien.
+// Menu de navigation mobile (panneau latéral) + contrôles langue / thème.
 export default function MobileMenu({ open, onClose }) {
+  const { t } = useLanguage()
+
   return (
-    <div className={`mobile-menu${open ? ' open' : ''}`} id="mobileMenu">
-      <ul>
-        {navLinks.map((link) => (
-          <li key={link.id}>
-            <a href={`#${link.id}`} className="mobile-link" onClick={onClose}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <div
+        className={`mobile-backdrop${open ? ' open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        id="mobileMenu"
+        className={`mobile-menu${open ? ' open' : ''}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <nav aria-label="Menu mobile">
+          <ul>
+            {NAV_IDS.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`} className="mobile-link" onClick={onClose}>
+                  {t.nav[id]}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mobile-menu-actions">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+        </nav>
+      </div>
+    </>
   )
 }

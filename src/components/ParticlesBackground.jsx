@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const PARTICLE_COUNT = 60
+const PARTICLE_COUNT = Math.min(45, Math.floor(window.innerWidth / 28))
 
 // Particules animées en arrière-plan, dessinées sur un <canvas>.
 class Particle {
@@ -46,6 +46,9 @@ export default function ParticlesBackground() {
     const canvas = canvasRef.current
     if (!canvas) return
 
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
     const ctx = canvas.getContext('2d')
     let particles = []
     let frame
@@ -59,6 +62,12 @@ export default function ParticlesBackground() {
     window.addEventListener('resize', resizeCanvas)
 
     particles = Array.from({ length: PARTICLE_COUNT }, () => new Particle(canvas))
+
+    if (prefersReducedMotion) {
+      // Affiche une image statique des particules sans animation.
+      particles.forEach((particle) => particle.draw(ctx))
+      return () => window.removeEventListener('resize', resizeCanvas)
+    }
 
     const drawConnections = () => {
       for (let i = 0; i < particles.length; i += 1) {

@@ -1,21 +1,25 @@
 import { Fragment } from 'react'
-import mePhoto from '../assets/me.png'
-import { stats, typedPhrases } from '../data/portfolio'
+import mePhoto from '../assets/me.webp'
+import { contact, cvPath } from '../data/portfolio'
+import { useLanguage } from '../i18n/useLanguage'
+import Rich from '../i18n/Rich'
 import useTypewriter from '../hooks/useTypewriter'
 import useCountUp from '../hooks/useCountUp'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
 
-const CV_URL = `${import.meta.env.BASE_URL}cv/Cvf Salma EL QADI.pdf`
+const CV_URL = `${import.meta.env.BASE_URL}${cvPath}`
 
-// Compteur animé (10+, 2, 2...).
+// Compteur animé (10+, 2, 2…).
 function Stat({ target, suffix, label, start }) {
   const value = useCountUp(target, start)
 
   return (
     <div className="stat">
-      <span className="stat-number">{value}</span>
-      {suffix && <span>{suffix}</span>}
+      <span className="stat-number">
+        {value}
+        {suffix && <span className="stat-suffix">{suffix}</span>}
+      </span>
       <p>{label}</p>
     </div>
   )
@@ -23,36 +27,37 @@ function Stat({ target, suffix, label, start }) {
 
 // Section d'accueil : présentation, titre animé, statistiques et photo.
 export default function Hero({ start }) {
-  const typedText = useTypewriter(typedPhrases, start)
+  const { t } = useLanguage()
+  const typedText = useTypewriter(t.hero.typed, start)
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" aria-label="intro">
       <div className="container hero-content">
         <div className="hero-text">
           <div className="hero-greeting">
-            <span className="greeting-line"></span>
-            <p>Bonjour, je suis</p>
+            <span className="greeting-line" aria-hidden="true"></span>
+            <p>{t.hero.greeting}</p>
           </div>
 
-          <h2 className="hero-name">Salma ELQADI</h2>
+          <h1 className="hero-name">Salma ELQADI</h1>
 
           <div className="hero-title-wrapper">
-            <h3 className="hero-title">
+            <h2 className="hero-title">
               <span className="typed-text">{typedText}</span>
-              <span className="typed-cursor">|</span>
-            </h3>
+              <span className="typed-cursor" aria-hidden="true">
+                |
+              </span>
+            </h2>
           </div>
 
           <p className="hero-desc">
-            Passionnée par le développement web, je crée des applications performantes et
-            évolutives avec <strong>Laravel</strong>, <strong>React</strong> et{' '}
-            <strong>MySQL</strong>. J'aime apprendre et résoudre des problèmes concrets.
+            <Rich content={t.hero.desc} />
           </p>
 
           <div className="hero-stats">
-            {stats.map((stat, index) => (
+            {t.hero.stats.map((stat, index) => (
               <Fragment key={stat.label}>
-                {index > 0 && <div className="stat-divider"></div>}
+                {index > 0 && <div className="stat-divider" aria-hidden="true"></div>}
                 <Stat {...stat} start={start} />
               </Fragment>
             ))}
@@ -64,27 +69,29 @@ export default function Hero({ start }) {
               download
               icon={<Icon name="download" size={16} strokeWidth={2} />}
             >
-              Télécharger mon CV
+              {t.hero.buttons.cv}
             </Button>
             <Button href="#contact" variant="secondary">
-              Me contacter
+              {t.hero.buttons.contact}
             </Button>
           </div>
 
           <div className="hero-socials">
             <a
-              href="https://github.com/Salma-ELQADI"
+              href={contact.githubUrl}
               target="_blank"
               rel="noreferrer"
               className="social-link"
               title="GitHub"
+              aria-label="GitHub"
             >
               <Icon name="github" />
             </a>
             <a
-              href="mailto:elqadi.salma.928@gmail.com"
+              href={`mailto:${contact.email}`}
               className="social-link"
               title="Email"
+              aria-label="Email"
             >
               <Icon name="mail" strokeWidth={2} />
             </a>
@@ -93,21 +100,20 @@ export default function Hero({ start }) {
 
         <div className="hero-image-wrapper">
           <div className="hero-image-container">
-            <div className="image-ring ring-1"></div>
-            <div className="image-ring ring-2"></div>
-            <div className="image-ring ring-3"></div>
+            <div className="image-ring ring-1" aria-hidden="true"></div>
+            <div className="image-ring ring-2" aria-hidden="true"></div>
             <img src={mePhoto} alt="Salma ELQADI" className="hero-photo" />
             <div className="image-badge">
-              <span className="badge-dot"></span>
-              <span>Disponible</span>
+              <span className="badge-dot" aria-hidden="true"></span>
+              <span>{t.hero.badge}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="scroll-indicator">
+      <div className="scroll-indicator" aria-hidden="true">
         <div className="scroll-line"></div>
-        <span>Scroll</span>
+        <span>{t.hero.scroll}</span>
       </div>
     </section>
   )

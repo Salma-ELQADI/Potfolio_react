@@ -1,20 +1,20 @@
-import { education } from '../data/portfolio'
+import { useLanguage } from '../i18n/useLanguage'
 import useReveal from '../hooks/useReveal'
 import SectionHeader from '../components/SectionHeader'
 
 // Élément de la frise chronologique (Formation).
 function TimelineItem({ item }) {
-  const reveal = useReveal()
+  const { ref, className } = useReveal()
 
   return (
-    <div ref={reveal.ref} className={`timeline-item ${reveal.className}`}>
-      <div className="timeline-dot"></div>
+    <div ref={ref} className={`timeline-item ${className}`}>
+      <div className="timeline-dot" aria-hidden="true"></div>
       <div className="timeline-content">
         <span className="timeline-date">{item.date}</span>
         <h3>{item.title}</h3>
-        <p className="timeline-org">{item.org}</p>
+        {item.org && <p className="timeline-org">{item.org}</p>}
         {item.desc && <p className="timeline-desc">{item.desc}</p>}
-        {item.tags && (
+        {item.tags?.length > 0 && (
           <div className="timeline-tags">
             {item.tags.map((tag) => (
               <span key={tag}>{tag}</span>
@@ -27,15 +27,23 @@ function TimelineItem({ item }) {
 }
 
 export default function Education() {
+  const { t } = useLanguage()
+
   return (
-    <section id="education" className="section timeline-section">
+    <section
+      id="education"
+      className="section timeline-section"
+      aria-labelledby="education-title"
+    >
       <div className="container">
-        <SectionHeader tag="Mon parcours">
-          Forma<span className="accent">tion</span>
+        <SectionHeader tag={t.education.tag}>
+          <span id="education-title">
+            {t.education.titleA} <span className="accent">{t.education.titleB}</span>
+          </span>
         </SectionHeader>
 
         <div className="timeline">
-          {education.map((item) => (
+          {t.education.items.map((item) => (
             <TimelineItem key={item.title} item={item} />
           ))}
         </div>

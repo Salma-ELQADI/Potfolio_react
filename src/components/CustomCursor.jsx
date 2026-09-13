@@ -12,6 +12,13 @@ export default function CustomCursor() {
     const follower = followerRef.current
     if (!cursor || !follower) return
 
+    // Curseur personnalisé uniquement sur les écrans avec souris précise.
+    if (!window.matchMedia('(pointer: fine)').matches) {
+      cursor.style.display = 'none'
+      follower.style.display = 'none'
+      return
+    }
+
     let mouseX = 0
     let mouseY = 0
     let followerX = 0

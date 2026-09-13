@@ -20,20 +20,5 @@ export default function ScrollProgressBar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return (
-    <div
-      ref={barRef}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        height: '2px',
-        width: '0%',
-        background: 'linear-gradient(90deg, #d8a97f, #f5e6d8, #d8a97f)',
-        zIndex: 9999,
-        transition: 'width 0.1s linear',
-        pointerEvents: 'none',
-      }}
-    />
-  )
+  return <div ref={barRef} className="scroll-progress" aria-hidden="true" />
 }

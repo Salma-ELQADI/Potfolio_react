@@ -1,16 +1,16 @@
-import { experiences } from '../data/portfolio'
+import { useLanguage } from '../i18n/useLanguage'
 import useReveal from '../hooks/useReveal'
 import SectionHeader from '../components/SectionHeader'
 import Icon from '../components/Icon'
 
 // Carte d'expérience professionnelle.
 function ExperienceCard({ experience }) {
-  const reveal = useReveal()
+  const { ref, className } = useReveal()
 
   return (
-    <div ref={reveal.ref} className={`exp-card ${reveal.className}`}>
+    <div ref={ref} className={`exp-card ${className}`}>
       <div className="exp-header">
-        <div className="exp-icon">
+        <div className="exp-icon" aria-hidden="true">
           <Icon name={experience.icon} />
         </div>
         <div className="exp-meta">
@@ -22,8 +22,8 @@ function ExperienceCard({ experience }) {
 
       <div className="exp-body">
         <ul>
-          {experience.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
+          {experience.bullets.map((bullet, index) => (
+            <li key={index}>{bullet}</li>
           ))}
         </ul>
       </div>
@@ -38,15 +38,23 @@ function ExperienceCard({ experience }) {
 }
 
 export default function Experience() {
+  const { t } = useLanguage()
+
   return (
-    <section id="experience" className="section exp-section">
+    <section
+      id="experience"
+      className="section exp-section"
+      aria-labelledby="experience-title"
+    >
       <div className="container">
-        <SectionHeader tag="Mon vécu">
-          Expé<span className="accent">rience</span>
+        <SectionHeader tag={t.experience.tag}>
+          <span id="experience-title">
+            {t.experience.titleA} <span className="accent">{t.experience.titleB}</span>
+          </span>
         </SectionHeader>
 
         <div className="exp-grid">
-          {experiences.map((experience) => (
+          {t.experience.items.map((experience) => (
             <ExperienceCard key={experience.title} experience={experience} />
           ))}
         </div>

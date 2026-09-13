@@ -3,13 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Salma ELQADI | Portfolio</title>
+    <meta name="theme-color" content="#140f0b" />
+
+    <title>Salma ELQADI | Junior Full-Stack Web Developer</title>
+    <meta
+      name="description"
+      content="Salma ELQADI — Junior Full-Stack Web Developer based in Casablanca, Morocco. React, Laravel, PHP and MySQL. Explore my projects, skills and experience."
+    />
+    <meta
+      name="keywords"
+      content="Salma ELQADI, Full-Stack Developer, React, Laravel, PHP, MySQL, Web Developer, Casablanca, Portfolio"
+    />
+    <meta name="author" content="Salma ELQADI" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Salma ELQADI | Junior Full-Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Salma ELQADI — Junior Full-Stack Web Developer. React, Laravel, PHP and MySQL."
+    />
+    <meta property="og:url" content="https://salma-elqadi.github.io/Potfolio_react/" />
+    <meta property="og:image" content="https://salma-elqadi.github.io/Potfolio_react/favicon.svg" />
+    <meta property="og:site_name" content="Salma ELQADI Portfolio" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Salma ELQADI | Junior Full-Stack Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Salma ELQADI — Junior Full-Stack Web Developer. React, Laravel, PHP and MySQL."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      ;(function () {
+        try {
+          var storedTheme = localStorage.getItem('theme')
+          var theme =
+            storedTheme ||
+            (window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark')
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+        try {
+          var lang = localStorage.getItem('lang') || 'fr'
+          document.documentElement.setAttribute('lang', lang)
+          document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
