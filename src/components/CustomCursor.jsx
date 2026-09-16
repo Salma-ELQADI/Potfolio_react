@@ -41,7 +41,7 @@ export default function CustomCursor() {
     }
 
     const interactiveSelector =
-      'a, button, .project-card, .about-card, .exp-card, .contact-item, .skill-badge'
+      'a, button, .project-card, .about-card, .exp-card, .contact-item, .tech-card'
 
     const onMouseOver = (event) => {
       if (event.target.closest(interactiveSelector)) {

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../i18n/useLanguage'
-import { NAV_IDS } from '../constants'
+import { NAV_IDS, NAV_ICONS } from '../constants'
 import useActiveSection from '../hooks/useActiveSection'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
+import Icon from './Icon'
 
 // En-tête fixe : logo, liens de navigation, commutateurs (thème + langue) et bouton hamburger.
 export default function Navbar({ menuOpen, onToggleMenu }) {
@@ -33,6 +34,7 @@ export default function Navbar({ menuOpen, onToggleMenu }) {
                 className={activeSection === id ? 'active' : ''}
                 aria-current={activeSection === id ? 'true' : undefined}
               >
+                <Icon name={NAV_ICONS[id]} size={14} aria-hidden="true" />
                 {t.nav[id]}
               </a>
             </li>

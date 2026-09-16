@@ -20,6 +20,7 @@ export default {
     theme: 'Changer de thème',
     language: 'Choisir la langue',
     backToTop: 'Retour en haut',
+    github: 'GitHub',
   },
 
   hero: {
@@ -43,7 +44,7 @@ export default {
     stats: [
       { target: 10, suffix: '+', label: 'Projets' },
       { target: 2, suffix: '', label: 'Stages' },
-      { target: 2, suffix: '', label: "Ans d'étude" },
+      { target: 3, suffix: '', label: "Ans d'étude" },
     ],
     buttons: {
       cv: 'Télécharger mon CV',
@@ -101,6 +102,13 @@ export default {
     titleB: 'tion',
     items: [
       {
+        date: '2026 — 2027',
+        title: 'DBT — Diplôme de Bachelor en Technologie',
+        org: 'ESTC — École Supérieure de Technologie de Casablanca (Université Hassan II de Casablanca)',
+        desc: 'Filière : Développement d’Applications et Intelligence Artificielle',
+        tags: [],
+      },
+      {
         date: 'Mai 2026 — Présent',
         title: 'Bootcamp Développement Web Full-Stack — MERN',
         org: 'Wings By Digital, Fondation Jadara — Casablanca',
@@ -108,7 +116,7 @@ export default {
         tags: [],
       },
       {
-        date: '2025 — 2026',
+        date: 'Juillet 2025 — Janvier 2026',
         title: 'Bootcamp Développement Web Full-Stack et Web Mobile',
         org: 'Simplon Maghreb, Casablanca',
         desc: 'Formation intensive axée sur les technologies modernes du web : React, Laravel.',
@@ -140,7 +148,7 @@ export default {
         icon: 'monitor',
         title: "Stage de fin d'études",
         company: 'MODEP — Département Informatique, Casablanca',
-        date: 'Avril — Mai 2024',
+        date: 'Avril — Mai 2023',
         bullets: [
           "Conception et développement d'un portail web complet pour la MODEP : présentation de la mutuelle, actualités, documents utiles et centre d'informations adhérents.",
           "Développement d'un espace prestataires de soins : création de compte, authentification, suivi des dossiers et notifications e-mail.",
@@ -165,54 +173,41 @@ export default {
     tag: "Ce que j'ai construit",
     titleA: 'Mes',
     titleB: 'projets',
+    imageAlt: 'Aperçu du projet',
+    actions: {
+      github: 'GitHub',
+      demo: 'Voir la démo',
+    },
     items: [
       {
         number: '01',
         name: 'Lost & Found',
-        featured: true,
         desc: "Application web permettant de déclarer, rechercher et gérer des objets perdus ou trouvés. Les utilisateurs publient des annonces, filtrent les objets et gèrent leurs déclarations. Les admins disposent d'un contrôle total.",
-        features: ["Déclaration d'objets", 'Filtrage avancé', 'Gestion des rôles', 'Auth sécurisée'],
-        stack: ['Laravel', 'React', 'Tailwind', 'MySQL'],
       },
       {
         number: '02',
         name: 'SkillBridge',
-        featured: true,
         desc: "Plateforme d'échange de compétences entre utilisateurs sans transaction monétaire. Les membres partagent et apprennent des compétences via un système de crédits innovant.",
-        features: ['Système de crédits', 'Chat temps réel', 'Dashboard'],
-        stack: ['Laravel', 'React', 'Redux', 'Tailwind'],
       },
       {
         number: '03',
         name: 'Timyo',
-        featured: false,
         desc: 'Application web de gestion de rendez-vous — réservation, consultation et annulation en toute simplicité.',
-        features: [],
-        stack: ['Laravel', 'React', 'Sanctum', 'Tailwind'],
       },
       {
         number: '04',
         name: 'Podcast Finder',
-        featured: false,
         desc: 'API RESTful permettant de rechercher, écouter et gérer des podcasts, épisodes et animateurs avec authentification sécurisée.',
-        features: [],
-        stack: ['Laravel 10', 'JWT', 'Swagger', 'PHPUnit'],
       },
       {
         number: '05',
         name: 'Maroc Digital Hub',
-        featured: false,
         desc: "Plateforme connectant startups, investisseurs et utilisateurs pour dynamiser l'écosystème digital marocain.",
-        features: [],
-        stack: ['React', 'Redux', 'Recharts', 'Tailwind'],
       },
       {
         number: '06',
         name: 'ArtConnect Maroc',
-        featured: false,
         desc: 'Plateforme culturelle dédiée à la découverte et au partage du patrimoine artistique marocain.',
-        features: [],
-        stack: ['React', 'Context API', 'Cloudinary', 'Tailwind'],
       },
     ],
   },
@@ -221,43 +216,58 @@ export default {
     tag: 'Mon arsenal',
     titleA: 'Compé',
     titleB: 'tences',
+    technologyCount: 'technologies',
     categories: [
       {
         category: 'Frontend',
         items: [
-          { name: 'HTML / CSS', icon: 'code' },
-          { name: 'JavaScript', icon: 'globe' },
-          { name: 'React.js', icon: 'layers' },
-          { name: 'Tailwind CSS', icon: 'monitor' },
+          { name: 'HTML / CSS', icon: 'html5' },
+          { name: 'JavaScript', icon: 'javascript' },
+          { name: 'React.js', icon: 'react' },
+          { name: 'Tailwind CSS', icon: 'tailwind' },
         ],
       },
       {
         category: 'Backend',
         items: [
-          { name: 'PHP', icon: 'file' },
-          { name: 'Laravel', icon: 'layers' },
-          { name: 'API RESTful', icon: 'arrow-right' },
+          { name: 'PHP', icon: 'php' },
+          { name: 'Laravel', icon: 'laravel' },
+          { name: 'API RESTful', icon: 'api' },
         ],
       },
       {
         category: 'Base de données',
         items: [
-          { name: 'MySQL', icon: 'database' },
-          { name: 'SQL Server', icon: 'database' },
+          { name: 'MySQL', icon: 'mysql' },
+          { name: 'SQL Server', icon: 'sqlserver' },
         ],
       },
       {
         category: 'Outils',
         items: [
-          { name: 'Git / GitHub', icon: 'git' },
-          { name: 'VS Code', icon: 'layout' },
-          { name: 'Postman', icon: 'sun' },
-          { name: 'Figma', icon: 'image' },
-          { name: 'Jira / Trello', icon: 'calendar' },
-          { name: 'UML / Figma', icon: 'star' },
+          { name: 'Git / GitHub', icon: 'github' },
+          { name: 'VS Code', icon: 'vscode' },
+          { name: 'Postman', icon: 'postman' },
+          { name: 'Figma', icon: 'figma' },
+          { name: 'Jira / Trello', icon: 'jira' },
+          { name: 'UML', icon: 'uml' },
         ],
       },
     ],
+  },
+
+  github: {
+    tag: 'GitHub',
+    titleA: 'Git',
+    titleB: 'Hub',
+    contributions: 'Contributions au cours de la dernière année',
+    visit: 'Visiter mon profil GitHub',
+    legend: {
+      less: 'Moins',
+      more: 'Plus',
+    },
+    projectsTitle: 'Projets GitHub récents',
+    noDescription: 'Aucune description fournie.',
   },
 
   contact: {

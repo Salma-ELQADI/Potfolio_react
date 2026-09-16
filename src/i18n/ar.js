@@ -20,6 +20,7 @@ export default {
     theme: 'تبديل المظهر',
     language: 'اختر اللغة',
     backToTop: 'العودة إلى الأعلى',
+    github: 'GitHub',
   },
 
   hero: {
@@ -43,7 +44,7 @@ export default {
     stats: [
       { target: 10, suffix: '+', label: 'مشروع' },
       { target: 2, suffix: '', label: 'تدريب داخلي' },
-      { target: 2, suffix: '', label: 'سنوات دراسة' },
+      { target: 3, suffix: '', label: 'سنوات دراسة' },
     ],
     buttons: {
       cv: 'تحميل السيرة الذاتية',
@@ -101,6 +102,13 @@ export default {
     titleB: 'ليم',
     items: [
       {
+        date: '2026 — 2027',
+        title: 'DBT — شهادة البكالوريوس في التكنولوجيا',
+        org: 'ESTC — المدرسة العليا للتكنولوجيا بالدار البيضاء (جامعة الحسن الثاني بالدار البيضاء)',
+        desc: 'الشعبة: تطوير التطبيقات والذكاء الاصطناعي',
+        tags: [],
+      },
+      {
         date: 'ماي 2026 — إلى الآن',
         title: 'تدريب مكثّف في تطوير الويب Full-Stack — MERN',
         org: 'Wings By Digital، مؤسسة جدارة — الدار البيضاء',
@@ -108,7 +116,7 @@ export default {
         tags: [],
       },
       {
-        date: '2025 — 2026',
+        date: 'يوليوز 2025 — يناير 2026',
         title: 'تدريب مكثّف في تطوير الويب Full-Stack والويب المحمول',
         org: 'Simplon Maghreb، الدار البيضاء',
         desc: 'تدريب مكثّف يركّز على التقنيات الحديثة للويب: React و Laravel.',
@@ -140,7 +148,7 @@ export default {
         icon: 'monitor',
         title: 'تدريب نهاية الدراسة',
         company: 'MODEP — قسم الإعلاميات، الدار البيضاء',
-        date: 'أبريل — ماي 2024',
+        date: 'أبريل — ماي 2023',
         bullets: [
           'تصميم وتطوير بوابة ويب كاملة لفائدة MODEP: تقديم التعاونية، الأخبار، الوثائق المفيدة ومركز معلومات المنخرطين.',
           'تطوير فضاء خاص بمزوّدي الرعاية الصحية: إنشاء الحساب، التوثيق، متابعة الملفات وإشعارات البريد الإلكتروني.',
@@ -165,54 +173,41 @@ export default {
     tag: 'ما صنعته',
     titleA: 'مشا',
     titleB: 'ريعي',
+    imageAlt: 'معاينة المشروع',
+    actions: {
+      github: 'GitHub',
+      demo: 'عرض مباشر',
+    },
     items: [
       {
         number: '01',
         name: 'Lost & Found',
-        featured: true,
         desc: 'تطبيق ويب يتيح التصريح بالعناصر المفقودة أو الموجودة والبحث عنها وتدبيرها. ينشر المستخدمون الإعلانات، يصفّون العناصر ويديرون تصريحاتهم، بينما يملك المسؤولون تحكماً كاملاً.',
-        features: ['التصريح بالعناصر', 'تصفية متقدمة', 'تدبير الأدوار', 'توثيق آمن'],
-        stack: ['Laravel', 'React', 'Tailwind', 'MySQL'],
       },
       {
         number: '02',
         name: 'SkillBridge',
-        featured: true,
         desc: 'منصة لتبادل المهارات بين المستخدمين دون أي تعامل مالي. يتقاسم الأعضاء المهارات ويتعلمونها عبر نظام ائتماني مبتكر.',
-        features: ['نظام الائتمانات', 'دردشة فورية', 'لوحة القيادة'],
-        stack: ['Laravel', 'React', 'Redux', 'Tailwind'],
       },
       {
         number: '03',
         name: 'Timyo',
-        featured: false,
         desc: 'تطبيق ويب لتدبير المواعيد — الحجز والاطلاع والإلغاء بكل بساطة.',
-        features: [],
-        stack: ['Laravel', 'React', 'Sanctum', 'Tailwind'],
       },
       {
         number: '04',
         name: 'Podcast Finder',
-        featured: false,
         desc: 'واجهة برمجية RESTful للبحث عن البودكاست وحلقاته ومذيعيه والاستماع إليها وتدبيرها مع توثيق آمن.',
-        features: [],
-        stack: ['Laravel 10', 'JWT', 'Swagger', 'PHPUnit'],
       },
       {
         number: '05',
         name: 'Maroc Digital Hub',
-        featured: false,
         desc: 'منصة تربط الشركات الناشئة والمستثمرين والمستخدمين لإنعاش النظام البيئي الرقمي المغربي.',
-        features: [],
-        stack: ['React', 'Redux', 'Recharts', 'Tailwind'],
       },
       {
         number: '06',
         name: 'ArtConnect Maroc',
-        featured: false,
         desc: 'منصة ثقافية مكرّسة لاكتشاف وتقاسم الإرث الفني المغربي.',
-        features: [],
-        stack: ['React', 'Context API', 'Cloudinary', 'Tailwind'],
       },
     ],
   },
@@ -221,43 +216,58 @@ export default {
     tag: 'أدواتي',
     titleA: 'المها',
     titleB: 'رات',
+    technologyCount: 'تقنية',
     categories: [
       {
         category: 'الواجهة الأمامية',
         items: [
-          { name: 'HTML / CSS', icon: 'code' },
-          { name: 'JavaScript', icon: 'globe' },
-          { name: 'React.js', icon: 'layers' },
-          { name: 'Tailwind CSS', icon: 'monitor' },
+          { name: 'HTML / CSS', icon: 'html5' },
+          { name: 'JavaScript', icon: 'javascript' },
+          { name: 'React.js', icon: 'react' },
+          { name: 'Tailwind CSS', icon: 'tailwind' },
         ],
       },
       {
         category: 'الواجهة الخلفية',
         items: [
-          { name: 'PHP', icon: 'file' },
-          { name: 'Laravel', icon: 'layers' },
-          { name: 'واجهات RESTful API', icon: 'arrow-right' },
+          { name: 'PHP', icon: 'php' },
+          { name: 'Laravel', icon: 'laravel' },
+          { name: 'واجهات RESTful API', icon: 'api' },
         ],
       },
       {
         category: 'قواعد البيانات',
         items: [
-          { name: 'MySQL', icon: 'database' },
-          { name: 'SQL Server', icon: 'database' },
+          { name: 'MySQL', icon: 'mysql' },
+          { name: 'SQL Server', icon: 'sqlserver' },
         ],
       },
       {
         category: 'الأدوات',
         items: [
-          { name: 'Git / GitHub', icon: 'git' },
-          { name: 'VS Code', icon: 'layout' },
-          { name: 'Postman', icon: 'sun' },
-          { name: 'Figma', icon: 'image' },
-          { name: 'Jira / Trello', icon: 'calendar' },
-          { name: 'UML / Figma', icon: 'star' },
+          { name: 'Git / GitHub', icon: 'github' },
+          { name: 'VS Code', icon: 'vscode' },
+          { name: 'Postman', icon: 'postman' },
+          { name: 'Figma', icon: 'figma' },
+          { name: 'Jira / Trello', icon: 'jira' },
+          { name: 'UML', icon: 'uml' },
         ],
       },
     ],
+  },
+
+  github: {
+    tag: 'GitHub',
+    titleA: 'Git',
+    titleB: 'Hub',
+    contributions: 'مساهمة خلال العام الماضي',
+    visit: 'زيارة ملفي على GitHub',
+    legend: {
+      less: 'أقل',
+      more: 'أكثر',
+    },
+    projectsTitle: 'أحدث مشاريع GitHub',
+    noDescription: 'لا يوجد وصف متاح.',
   },
 
   contact: {

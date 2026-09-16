@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101b27"/>
+      <stop offset="1" stop-color="#1b2e42"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#d9a454" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#d9a454" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g opacity="0.05" stroke="#9db4c8" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/>
+    <line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <rect x="28" y="24" width="744" height="52" rx="10" fill="#0d151e" stroke="#2c3e55"/>
+  <circle cx="56" cy="50" r="6" fill="#ff5f57"/>
+  <circle cx="80" cy="50" r="6" fill="#febc2e"/>
+  <circle cx="104" cy="50" r="6" fill="#28c840"/>
+  <rect x="140" y="36" width="470" height="28" rx="14" fill="#0a1118" stroke="#223349"/>
+  <text x="375" y="55" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#7f93ab" text-anchor="middle">github.com/Salma-ELQADI/Lost-Found</text>
+  <rect x="640" y="38" width="110" height="24" rx="12" fill="#223349"/>
+  <text x="695" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#c9b98f" text-anchor="middle">PLACEHOLDER</text>
+  <rect x="340" y="168" width="120" height="120" rx="22" fill="#d9a454" fill-opacity="0.12" stroke="#d9a454" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="400" y="242" font-family="Segoe UI, system-ui, sans-serif" font-weight="700" font-size="46" fill="#e6c98a" text-anchor="middle">LF</text>
+  <text x="400" y="336" font-family="Segoe UI, system-ui, sans-serif" font-weight="600" font-size="30" fill="#f2e9da" text-anchor="middle">Lost &amp; Found</text>
+  <text x="400" y="362" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#7f93ab" text-anchor="middle" letter-spacing="3">FULL-STACK WEB APP</text>
+</svg>

@@ -20,6 +20,7 @@ export default {
     theme: 'Toggle theme',
     language: 'Choose language',
     backToTop: 'Back to top',
+    github: 'GitHub',
   },
 
   hero: {
@@ -43,7 +44,7 @@ export default {
     stats: [
       { target: 10, suffix: '+', label: 'Projects' },
       { target: 2, suffix: '', label: 'Internships' },
-      { target: 2, suffix: '', label: 'Years of study' },
+      { target: 3, suffix: '', label: 'Years of study' },
     ],
     buttons: {
       cv: 'Download my CV',
@@ -101,6 +102,13 @@ export default {
     titleB: 'tion',
     items: [
       {
+        date: '2026 — 2027',
+        title: 'DBT — Bachelor of Technology Degree',
+        org: 'ESTC — École Supérieure de Technologie de Casablanca (Hassan II University of Casablanca)',
+        desc: 'Field: Application Development and Artificial Intelligence',
+        tags: [],
+      },
+      {
         date: 'May 2026 — Present',
         title: 'Full-Stack Web Development Bootcamp — MERN',
         org: 'Wings By Digital, Jadara Foundation — Casablanca',
@@ -108,7 +116,7 @@ export default {
         tags: [],
       },
       {
-        date: '2025 — 2026',
+        date: 'July 2025 — January 2026',
         title: 'Full-Stack Web & Mobile Development Bootcamp',
         org: 'Simplon Maghreb, Casablanca',
         desc: 'Intensive training focused on modern web technologies: React, Laravel.',
@@ -140,7 +148,7 @@ export default {
         icon: 'monitor',
         title: 'End-of-studies internship',
         company: 'MODEP — IT Department, Casablanca',
-        date: 'April — May 2024',
+        date: 'April — May 2023',
         bullets: [
           'Designed and developed a complete web portal for MODEP: mutual society presentation, news, useful documents and a member information centre.',
           'Developed a healthcare providers\' portal: account creation, authentication, file tracking and email notifications.',
@@ -165,54 +173,41 @@ export default {
     tag: 'What I have built',
     titleA: 'My',
     titleB: ' projects',
+    imageAlt: 'Project preview',
+    actions: {
+      github: 'GitHub',
+      demo: 'Live Demo',
+    },
     items: [
       {
         number: '01',
         name: 'Lost & Found',
-        featured: true,
         desc: 'Web application to report, search and manage lost or found items. Users publish listings, filter items and manage their declarations. Admins have full control.',
-        features: ['Item reporting', 'Advanced filtering', 'Role management', 'Secure auth'],
-        stack: ['Laravel', 'React', 'Tailwind', 'MySQL'],
       },
       {
         number: '02',
         name: 'SkillBridge',
-        featured: true,
         desc: 'Skills exchange platform between users without any monetary transaction. Members share and learn skills through an innovative credit system.',
-        features: ['Credit system', 'Real-time chat', 'Dashboard'],
-        stack: ['Laravel', 'React', 'Redux', 'Tailwind'],
       },
       {
         number: '03',
         name: 'Timyo',
-        featured: false,
         desc: 'Appointment management web app — book, view and cancel appointments with ease.',
-        features: [],
-        stack: ['Laravel', 'React', 'Sanctum', 'Tailwind'],
       },
       {
         number: '04',
         name: 'Podcast Finder',
-        featured: false,
         desc: 'RESTful API to search, listen and manage podcasts, episodes and hosts with secure authentication.',
-        features: [],
-        stack: ['Laravel 10', 'JWT', 'Swagger', 'PHPUnit'],
       },
       {
         number: '05',
         name: 'Maroc Digital Hub',
-        featured: false,
         desc: 'Platform connecting startups, investors and users to boost the Moroccan digital ecosystem.',
-        features: [],
-        stack: ['React', 'Redux', 'Recharts', 'Tailwind'],
       },
       {
         number: '06',
         name: 'ArtConnect Maroc',
-        featured: false,
         desc: 'Cultural platform dedicated to discovering and sharing Moroccan artistic heritage.',
-        features: [],
-        stack: ['React', 'Context API', 'Cloudinary', 'Tailwind'],
       },
     ],
   },
@@ -221,43 +216,58 @@ export default {
     tag: 'My toolkit',
     titleA: 'Tech',
     titleB: ' skills',
+    technologyCount: 'Technologies',
     categories: [
       {
         category: 'Frontend',
         items: [
-          { name: 'HTML / CSS', icon: 'code' },
-          { name: 'JavaScript', icon: 'globe' },
-          { name: 'React.js', icon: 'layers' },
-          { name: 'Tailwind CSS', icon: 'monitor' },
+          { name: 'HTML / CSS', icon: 'html5' },
+          { name: 'JavaScript', icon: 'javascript' },
+          { name: 'React.js', icon: 'react' },
+          { name: 'Tailwind CSS', icon: 'tailwind' },
         ],
       },
       {
         category: 'Backend',
         items: [
-          { name: 'PHP', icon: 'file' },
-          { name: 'Laravel', icon: 'layers' },
-          { name: 'RESTful API', icon: 'arrow-right' },
+          { name: 'PHP', icon: 'php' },
+          { name: 'Laravel', icon: 'laravel' },
+          { name: 'RESTful API', icon: 'api' },
         ],
       },
       {
         category: 'Databases',
         items: [
-          { name: 'MySQL', icon: 'database' },
-          { name: 'SQL Server', icon: 'database' },
+          { name: 'MySQL', icon: 'mysql' },
+          { name: 'SQL Server', icon: 'sqlserver' },
         ],
       },
       {
         category: 'Tools',
         items: [
-          { name: 'Git / GitHub', icon: 'git' },
-          { name: 'VS Code', icon: 'layout' },
-          { name: 'Postman', icon: 'sun' },
-          { name: 'Figma', icon: 'image' },
-          { name: 'Jira / Trello', icon: 'calendar' },
-          { name: 'UML / Figma', icon: 'star' },
+          { name: 'Git / GitHub', icon: 'github' },
+          { name: 'VS Code', icon: 'vscode' },
+          { name: 'Postman', icon: 'postman' },
+          { name: 'Figma', icon: 'figma' },
+          { name: 'Jira / Trello', icon: 'jira' },
+          { name: 'UML', icon: 'uml' },
         ],
       },
     ],
+  },
+
+  github: {
+    tag: 'GitHub',
+    titleA: 'Git',
+    titleB: 'Hub',
+    contributions: 'Contributions in the last year',
+    visit: 'View my GitHub profile',
+    legend: {
+      less: 'Less',
+      more: 'More',
+    },
+    projectsTitle: 'Recent GitHub Projects',
+    noDescription: 'No description provided.',
   },
 
   contact: {

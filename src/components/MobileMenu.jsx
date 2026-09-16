@@ -1,7 +1,8 @@
 import { useLanguage } from '../i18n/useLanguage'
-import { NAV_IDS } from '../constants'
+import { NAV_IDS, NAV_ICONS } from '../constants'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
+import Icon from './Icon'
 
 // Menu de navigation mobile (panneau latéral) + contrôles langue / thème.
 export default function MobileMenu({ open, onClose }) {
@@ -25,6 +26,7 @@ export default function MobileMenu({ open, onClose }) {
             {NAV_IDS.map((id) => (
               <li key={id}>
                 <a href={`#${id}`} className="mobile-link" onClick={onClose}>
+                  <Icon name={NAV_ICONS[id]} size={18} aria-hidden="true" />
                   {t.nav[id]}
                 </a>
               </li>

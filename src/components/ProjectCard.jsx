@@ -1,55 +1,76 @@
+import { useLanguage } from '../i18n/useLanguage'
 import useReveal from '../hooks/useReveal'
+import Icon from '../components/Icon'
 
-// Carte de projet avec effet d'inclinaison 3D (le design est dans le CSS).
 export default function ProjectCard({ project, transitionDelay }) {
+  const { t } = useLanguage()
   const { ref, className, style } = useReveal({ transitionDelay })
 
-  const handleMouseMove = (event) => {
-    const card = ref.current
-    if (!card) return
-
-    const rect = card.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-    const cx = rect.width / 2
-    const cy = rect.height / 2
-    const rotX = ((y - cy) / cy) * -6
-    const rotY = ((x - cx) / cx) * 6
-
-    card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-8px)`
-  }
-
-  const handleMouseLeave = () => {
-    if (ref.current) ref.current.style.transform = ''
-  }
-
   return (
-    <div
-      ref={ref}
-      className={`project-card${project.featured ? ' featured' : ''} ${className}`}
-      style={style}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="project-number">{project.number}</div>
-      <div className="project-info">
-        <h3>{project.name}</h3>
-        <p>{project.desc}</p>
+    <article ref={ref} className={`project-card ${className}`} style={style}>
+      <div className="project-media">
+        <img
+          src={project.image}
+          alt={`${project.name} — ${t.projects.imageAlt}`}
+          className="project-img"
+          loading="lazy"
+        />
+      </div>
 
-        {project.features.length > 0 && (
-          <div className="project-features">
-            {project.features.map((feature) => (
-              <span key={feature}>{feature}</span>
-            ))}
-          </div>
-        )}
+      <div className="project-body">
+        <h3 className="project-title">{project.name}</h3>
+        <p className="project-desc">{project.desc}</p>
 
-        <div className="project-stack">
+        <div className="project-stack" aria-label={`${project.name} — technologies`}>
           {project.stack.map((tech) => (
-            <span key={tech}>{tech}</span>
+            <span className="project-chip" key={tech.label}>
+              {tech.icon && (
+                <span className="project-chip-icon" aria-hidden="true">
+                  <Icon name={tech.icon} size={14} />
+                </span>
+              )}
+              {tech.label}
+            </span>
           ))}
         </div>
+
+        <div className="project-actions">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary project-btn"
+              aria-label={`${project.name} — ${t.projects.actions.github}`}
+            >
+              <span className="project-btn-label">
+                <Icon name="github" size={16} />
+              </span>
+              <span className="project-btn-text">{t.projects.actions.github}</span>
+            </a>
+          )}
+
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary project-btn"
+              aria-label={`${project.name} — ${t.projects.actions.demo}`}
+            >
+              <span className="project-btn-label">
+                <Icon
+                  name="external-link"
+                  size={15}
+                  strokeWidth={2}
+                  className="icon-flip-rtl"
+                />
+              </span>
+              <span className="project-btn-text">{t.projects.actions.demo}</span>
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   )
 }
