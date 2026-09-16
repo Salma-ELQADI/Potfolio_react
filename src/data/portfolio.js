@@ -8,7 +8,7 @@ export const contact = {
   linkedinUrl: 'https://www.linkedin.com/in/salma-elqadi/',
 }
 
-export const cvPath = 'cv/CV_vf 2.pdf'
+export const cvPath = 'cv/CV_vf 3.pdf'
 
 export const github = {
   contributions: 263,
