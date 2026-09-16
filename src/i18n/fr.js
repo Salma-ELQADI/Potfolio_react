@@ -280,6 +280,7 @@ export default {
       email: 'Email',
       location: 'Localisation',
       github: 'GitHub',
+      linkedin: 'LinkedIn',
     },
     location: 'Casablanca, Maroc 🇲🇦',
     form: {

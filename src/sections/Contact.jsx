@@ -171,6 +171,22 @@ export default function Contact() {
                   <p>{contact.github}</p>
                 </div>
               </a>
+
+              <a
+                href={contact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item"
+                aria-label="LinkedIn profile"
+              >
+                <div className="contact-icon" aria-hidden="true">
+                  <Icon name="linkedin" />
+                </div>
+                <div>
+                  <span className="contact-label">{t.contact.labels.linkedin}</span>
+                  <p>{contact.linkedin}</p>
+                </div>
+              </a>
             </div>
           </div>
 

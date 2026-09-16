@@ -4,9 +4,11 @@ export const contact = {
   email: 'elqadi.salma.928@gmail.com',
   github: 'Salma-ELQADI',
   githubUrl: 'https://github.com/Salma-ELQADI',
+  linkedin: 'Salma Elqadi',
+  linkedinUrl: 'https://www.linkedin.com/in/salma-elqadi/',
 }
 
-export const cvPath = 'cv/Cvf Salma EL QADI.pdf'
+export const cvPath = 'cv/CV_vf 2.pdf'
 
 export const github = {
   contributions: 263,

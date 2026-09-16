@@ -91,9 +91,19 @@ export default function Hero({ start }) {
               href={`mailto:${contact.email}`}
               className="social-link"
               title="Email"
-              aria-label="Email"
+              aria-label="Send me an email"
             >
               <Icon name="mail" strokeWidth={2} />
+            </a>
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+              title="LinkedIn"
+              aria-label="LinkedIn profile"
+            >
+              <Icon name="linkedin" />
             </a>
           </div>
         </div>

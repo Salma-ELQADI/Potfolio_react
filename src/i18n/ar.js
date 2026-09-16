@@ -279,6 +279,7 @@ export default {
       email: 'البريد الإلكتروني',
       location: 'الموقع',
       github: 'GitHub',
+      linkedin: 'LinkedIn',
     },
     location: 'الدار البيضاء، المغرب 🇲🇦',
     form: {
