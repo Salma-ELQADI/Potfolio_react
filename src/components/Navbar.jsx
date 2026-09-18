@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../i18n/useLanguage'
+import { useTheme } from '../context/useTheme'
 import { NAV_IDS, NAV_ICONS } from '../constants'
 import useActiveSection from '../hooks/useActiveSection'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -11,6 +12,7 @@ export default function Navbar({ menuOpen, onToggleMenu }) {
   const [scrolled, setScrolled] = useState(false)
   const activeSection = useActiveSection()
   const { t } = useLanguage()
+  const { theme } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -23,7 +25,14 @@ export default function Navbar({ menuOpen, onToggleMenu }) {
     <header id="header" className={scrolled ? 'scrolled' : ''}>
       <nav aria-label="Primary">
         <a href="#home" className="logo" aria-label={t.nav.home}>
-          <span className="logo-text">Salma ELQADI</span>
+          <img
+            className="logo-img"
+            src={`${import.meta.env.BASE_URL}logo/${
+              theme === 'light' ? 'light mode.png' : 'dark mode.png'
+            }`}
+            alt=""
+            draggable={false}
+          />
         </a>
 
         <ul className="nav-links">

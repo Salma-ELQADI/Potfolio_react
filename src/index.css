@@ -1,5 +1,5 @@
 /* ============================================================
-   Salma ELQADI — Portfolio
+   Salma EL QADI — Portfolio
    Dual theme (dark / light), RTL-ready, elegant & professional.
    ============================================================ */
 
@@ -286,13 +286,21 @@ nav {
   max-width: 1280px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto 1fr auto;
   align-items: center;
   gap: 24px;
   padding: 16px 24px;
 }
 
-.logo { text-decoration: none; flex-shrink: 0; justify-self: start; }
+.logo { grid-column: 1; text-decoration: none; flex-shrink: 0; justify-self: start; }
+
+.logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
 
 .logo-text {
   font-size: 23px;
@@ -323,9 +331,12 @@ nav {
 
 .logo:hover .logo-text { transform: translateY(-2px); }
 .logo:hover .logo-text::after { width: 100%; }
+.logo:hover .logo-img { transform: translateY(-2px); }
 
 .nav-links {
   list-style: none;
+  grid-column: 3;
+  justify-self: center;
   display: flex;
   gap: 32px;
 }
@@ -371,6 +382,7 @@ nav {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  grid-column: 5;
   justify-self: end;
 }
 
@@ -2252,6 +2264,7 @@ footer {
 @media (max-width: 768px) {
   .section { padding: 84px 0; }
   .section-header { margin-bottom: 48px; }
+  .logo-img { height: 28px; }
 
   .hero-content { flex-direction: column-reverse; gap: 40px; }
   .hero-text { min-width: 0; text-align: center; }

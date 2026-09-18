@@ -4,7 +4,7 @@ export default {
   meta: {
     name: 'Français',
     shortName: 'FR',
-    title: 'Salma ELQADI | Développeuse Web Full-Stack Junior',
+    title: 'Salma EL QADI | Développeuse Web Full-Stack Junior',
   },
 
   nav: {

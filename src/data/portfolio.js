@@ -4,7 +4,7 @@ export const contact = {
   email: 'elqadi.salma.928@gmail.com',
   github: 'Salma-ELQADI',
   githubUrl: 'https://github.com/Salma-ELQADI',
-  linkedin: 'Salma Elqadi',
+  linkedin: 'Salma EL QADI',
   linkedinUrl: 'https://www.linkedin.com/in/salma-elqadi/',
 }
 

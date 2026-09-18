@@ -5,7 +5,7 @@ export default function LoadingScreen({ hidden }) {
     <div className={`loading-screen${hidden ? ' hide' : ''}`} id="loading-screen">
       <div className="loading-content">
         <span className="first-name">Salma</span>
-        <span className="last-name">ELQADI</span>
+        <span className="last-name">EL QADI</span>
       </div>
     </div>
   )

@@ -39,7 +39,7 @@ export default function Hero({ start }) {
             <p>{t.hero.greeting}</p>
           </div>
 
-          <h1 className="hero-name">Salma ELQADI</h1>
+          <h1 className="hero-name">Salma EL QADI</h1>
 
           <div className="hero-title-wrapper">
             <h2 className="hero-title">
@@ -112,7 +112,7 @@ export default function Hero({ start }) {
           <div className="hero-image-container">
             <div className="image-ring ring-1" aria-hidden="true"></div>
             <div className="image-ring ring-2" aria-hidden="true"></div>
-            <img src={mePhoto} alt="Salma ELQADI" className="hero-photo" />
+            <img src={mePhoto} alt="Salma EL QADI" className="hero-photo" />
             <div className="image-badge">
               <span className="badge-dot" aria-hidden="true"></span>
               <span>{t.hero.badge}</span>
