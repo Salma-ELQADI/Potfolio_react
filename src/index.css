@@ -282,7 +282,7 @@ header.scrolled {
 }
 
 nav {
-  width: 92%;
+  width: 95%;
   max-width: 1280px;
   margin: auto;
   display: grid;
@@ -338,7 +338,7 @@ nav {
   grid-column: 3;
   justify-self: center;
   display: flex;
-  gap: 32px;
+  gap: 24px;
 }
 
 .nav-links a {
@@ -349,6 +349,7 @@ nav {
   letter-spacing: 1.2px;
   position: relative;
   padding: 5px 0;
+  white-space: nowrap;
   transition: color 0.3s ease;
   display: inline-flex;
   align-items: center;
@@ -2239,7 +2240,6 @@ footer {
   .tech-card { width: 156px; }
   .constellation-row { gap: 16px; }
   .constellation { gap: 18px; }
-  .nav-links { gap: 22px; }
   .hero-image-container { width: 350px; height: 350px; }
   .hero-photo { width: 300px; height: 300px; }
   .ring-1 { width: 350px; height: 350px; }
@@ -2247,10 +2247,12 @@ footer {
   .hero-image-container::before { width: 380px; height: 380px; }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1260px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
+}
 
+@media (max-width: 920px) {
   .exp-grid { grid-template-columns: 1fr; }
   .contact-layout { grid-template-columns: 1fr; gap: 48px; }
 
@@ -2300,7 +2302,7 @@ footer {
 }
 
 @media (max-width: 480px) {
-  nav { width: 94%; padding-inline: 12px; gap: 12px; }
+  nav { width: 97%; padding-inline: 12px; gap: 12px; }
   .lang-switcher button { padding: 6px 8px; }
   .hero-stats { gap: 16px; }
   .stat-number { font-size: 30px; }
